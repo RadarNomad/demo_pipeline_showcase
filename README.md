@@ -1,5 +1,7 @@
 # RadarNomad | From raw radar ADC to detections
 
+MTD means **moving target detection**. In these replays it is a radial-speed filter applied *after* detection: bins near zero radial velocity are omitted from the moving-only display. It does not classify an object as stationary or moving; even a moving object can have little line-of-sight speed.
+
 Two recordings, the same three views: camera image, radar detections in Cartesian coordinates, and range–Doppler power. Each blue point is a detected bin, not a tracked object.
 
 ![Cyclist and pedestrian sequence with synchronized camera, Cartesian detections and range–Doppler map](figures/sequence-replay.gif)
@@ -15,6 +17,10 @@ Two recordings, the same three views: camera image, radar detections in Cartesia
 ![Camera, Cartesian positions and two range–Doppler maps before and after the radial-speed mask](figures/simple-126.png)
 
 **2019_05_09_cm1s003 · frame 126.** In this fixed-threshold example the speed mask leaves 42 of 446 bins. Compare the bright near-zero-Doppler ridge in the lower panels: the underlying power remains visible, but its detection markers disappear after filtering. Several surviving bins lie near one annotated car. A label with no nearby moving detection does not by itself prove a detector failure: low radial speed is not the same as low total speed.
+
+![Cartesian positions of all 446 threshold crossings before radial-speed filtering, with annotated object centers](figures/all-detections-126.png)
+
+**Same frame, no MTD:** All 446 threshold crossings are plotted, including zero- and low-Doppler returns. The moving-only cloud above keeps 42 bins with absolute radial speed greater than 0.2 m/s. Only the speed mask changes; the detector threshold and annotations are identical.
 
 ## A sequence: compare range, DoA (bearing angle) and the scene
 
