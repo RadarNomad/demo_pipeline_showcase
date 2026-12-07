@@ -1,6 +1,28 @@
 # RadarNomad | From raw radar ADC to detections
 
-What does a threshold crossing actually tell us about the scene? These two views follow real 77 GHz automotive radar measurements from complex ADC samples to detected range–Doppler bins and then to estimated positions. The camera and object annotations are visual references, not inputs to detection.
+Two recordings, the same three views: camera image, radar detections in Cartesian coordinates, and range–Doppler power. Each blue point is a detected bin, not a tracked object.
+
+![Cyclist and pedestrian sequence with synchronized camera, Cartesian detections and range–Doppler map](figures/sequence-replay.gif)
+
+**Cyclist and pedestrians · 2019_04_30_mlms001 · frames 134–162, every fourth frame.** Compare the clusters of blue points with the annotated centers. The dashed lines on the power map mark label range, not measured object velocity.
+
+![Car scene replay showing camera footage, moving-only radar returns and range–Doppler power](figures/car-sequence-replay.gif)
+
+**Car scene · 2019_05_09_cm1s003 · frames 102–150, every sixth frame.** Watch frame 126: the camera and annotations provide scene context, while the point cloud shows only returns passing the radial-speed mask. An annotated car need not yield a moving return.
+
+## One frame: 446 detections do not mean 446 objects
+
+![Camera, Cartesian positions and two range–Doppler maps before and after the radial-speed mask](figures/simple-126.png)
+
+**2019_05_09_cm1s003 · frame 126.** In this fixed-threshold example the speed mask leaves 42 of 446 bins. Compare the bright near-zero-Doppler ridge in the lower panels: the underlying power remains visible, but its detection markers disappear after filtering. Several surviving bins lie near one annotated car. A label with no nearby moving detection does not by itself prove a detector failure: low radial speed is not the same as low total speed.
+
+## A sequence: compare range, DoA (bearing angle) and the scene
+
+![Camera, Cartesian point cloud and noncoherent range–Doppler map at frame 162](figures/sequence-162.png)
+
+**2019_04_30_mlms001 · frame 162.** The 494 displayed bins should not be read as 494 independent objects. A cyclist and a person at different lateral positions can produce groups of detections at similar ranges. The dashed lines on the right indicate **annotated range only**; they do not supply a Doppler label or establish which object generated an individual return.
+
+**Reading the plots:** radial velocity is the line-of-sight component; the approaching/receding sign convention has not been independently verified here. The dBFS display assumes unscaled signed 12-bit ADC codes, not a calibrated received-power measurement.
 
 ## How a radar frame becomes a point cloud
 
@@ -26,21 +48,11 @@ The two branches serve different purposes: **power tells us which bins crossed t
 | **demo_pipeline_simple** — one frame | Which peaks crossed the threshold, and which survived the speed mask? | Inspect ADC and range–Doppler diagnostics for a frozen scene; compare all crossings with moving-only detections. |
 | **demo_pipeline_sequence** — sequence showcase | Do the returns persist or move across successive scans? | Replay the camera, Cartesian detections and optionally the range–Doppler map on fixed axes. Every point is still a per-scan detection, not a track. |
 
-## One frame: 446 detections do not mean 446 objects
+### Sensor context: where the angle information comes from
 
-![Camera, Cartesian positions and two range–Doppler maps before and after the radial-speed mask](figures/simple-126.png)
+[![Gao dataset authors’ diagram of the physical and virtual antenna arrangement](https://raw.githubusercontent.com/Xiangyu-Gao/Raw_ADC_radar_dataset_for_automotive_object_detection/main/docs/mimo.png)](https://github.com/Xiangyu-Gao/Raw_ADC_radar_dataset_for_automotive_object_detection/blob/main/docs/mimo.png)
 
-**2019_05_09_cm1s003 · frame 126.** In this fixed-threshold example the speed mask leaves 42 of 446 bins. Compare the bright near-zero-Doppler ridge in the lower panels: the underlying power remains visible, but its detection markers disappear after filtering. Several surviving bins lie near one annotated car. A label with no nearby moving detection does not by itself prove a detector failure: low radial speed is not the same as low total speed.
-
-## A sequence: compare range, DoA (bearing angle) and the scene
-
-![Camera, Cartesian point cloud and noncoherent range–Doppler map at frame 162](figures/sequence-162.png)
-
-**2019_04_30_mlms001 · frame 162.** The 494 displayed bins should not be read as 494 independent objects. A cyclist and a person at different lateral positions can produce groups of detections at similar ranges. The dashed lines on the right indicate **annotated range only**; they do not supply a Doppler label or establish which object generated an individual return.
-
-![Short sequence replay with the frame ID, camera, point cloud and range–Doppler power](figures/sequence-replay.gif)
-
-**Reading the plots:** radial velocity is the line-of-sight component; the approaching/receding sign convention has not been independently verified here. The dBFS display assumes unscaled signed 12-bit ADC codes, not a calibrated received-power measurement.
+**Upstream illustration, not a pipeline result.** Array diagram by the [Gao dataset authors](https://github.com/Xiangyu-Gao/Raw_ADC_radar_dataset_for_automotive_object_detection). The complex samples from the transmit/receive pairs form the virtual array used to estimate DoA (bearing angle); the averaged power map alone does not retain those relative phases.
 
 ## Where post-processing begins
 
