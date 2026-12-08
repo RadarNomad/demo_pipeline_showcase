@@ -62,7 +62,7 @@ The two branches serve different purposes: **power tells us which bins crossed t
 
 ## Where post-processing begins
 
-These are **raw detections after signal processing**, not raw ADC samples and not yet object trajectories. Clustering and multi-target tracking will follow. Two questions for that next stage: when do multiple reflections from one vehicle become duplicate reports, and when does a radial-speed mask remove the evidence needed to maintain a track? The replay shows why answering either question requires inspecting individual scans, not just an accumulated cloud.
+These are **raw detections after signal processing**, not raw ADC samples and not yet object trajectories. Continue to [From detections to clusters: fixed threshold versus OS-CFAR](clustering/README.md) for a comparison on the same recorded frames. Multi-target tracking is a separate next step. Two questions for that next stage: when do multiple reflections from one vehicle become duplicate reports, and when does a radial-speed mask remove the evidence needed to maintain a track? The replay shows why answering either question requires inspecting individual scans, not just an accumulated cloud.
 
 ## Data credit and source access
 
