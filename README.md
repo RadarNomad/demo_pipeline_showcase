@@ -69,3 +69,7 @@ These are **raw detections after signal processing**, not raw ADC samples and no
 Recordings, camera imagery and annotations: Gao, Luo, Xing, Roy and Liu, [Raw ADC Data of 77GHz MMWave Radar for Automotive Object Detection (IEEE DataPort)](https://doi.org/10.21227/xm40-jx59). Related paper: [RAMP-CNN (IEEE Sensors Journal)](https://doi.org/10.1109/JSEN.2020.3036047). This showcase illustrates a conventional FFT/detection pipeline, not the paper’s neural network.
 
 The processing implementation is maintained separately. This repository contains presentation material only; to request source access, contact RadarNomad through this repository.
+
+## Authorship and AI assistance
+
+The key concepts and code are designed and implemented by RadarNomad. AI tools assist with drafting and refining the explanatory content.
