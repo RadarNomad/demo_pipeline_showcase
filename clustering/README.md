@@ -18,6 +18,18 @@ Watch the spacing between returns near the car. In these frames, the fixed-thres
 
 **Reading the plots:** Colored dots are detections assigned to a cluster; a diamond is the mean position of its members. Red crosses are annotated object centers, not inputs to DBSCAN. Cluster IDs are assigned anew in each frame: a color is not a track.
 
+## Match the CFAR guard window to the target extent
+
+Replay the same moving car (frames 65–85) with OS-CFAR training fixed at `(6, 8)`, a 10 dB offset, and unchanged DBSCAN settings (1.5 m radius, four-point minimum). Each tuple gives the number of bins **per side**, in (range, Doppler) order. Compare the same frame across the three guard settings:
+
+| Small guard | Intermediate guard | Large guard |
+|---|---|---|
+| [Replay: (2, 3)](car-guard2x3.gif) | [Replay: (6, 9)](car-guard6x9.gif) | [Replay: (9, 12)](car-guard9x12.gif) |
+
+The small guard worked reasonably well for the pedestrian and cyclist, whose responses occupied fewer range–Doppler bins. For the moving car, however, it left scattered, disconnected patches of detections. DBSCAN could then report several clusters for **one car in a single frame**. With `training=(6, 8)` and `guard=(9, 12)`, the larger guard better matched the car’s return extent and produced a more connected cluster.
+
+This illustrates why CFAR tuning matters *before* tuning DBSCAN: if the guard is too small, part of an extended target’s return can enter the training cells and raise the local threshold. The larger guard improved clustering in this scenario; it is not a universal optimum.
+
 ## What changes when the neighborhood grows?
 
 In the second recording (`2019_04_30_mlms001`, frames 65–85), hold the OS-CFAR detections and minimum count fixed. Compare the same frame at two radii:
